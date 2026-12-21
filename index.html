@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0D1117" />
+    <meta
+      name="description"
+      content="《人间曾叫我》— 中国本土流浪动物生存模拟器。生来没有名字，但这一生依然值得被记住。"
+    />
+    <title>人间曾叫我 · The Names You Gave Me</title>
+    <script>
+      // 直接双击本文件（file://）时，交给内联单文件构建产物；
+      // 通过 dev server / 静态托管（http/https）访问时保持原样。
+      // 单文件产物自身也包含这段脚本，因此要先排除它，避免循环跳转。
+      (function () {
+        if (location.protocol !== 'file:') return;
+        var path = location.pathname;
+        if (path.indexOf('/dist-single/') !== -1 || path.indexOf('/dist/') !== -1) {
+          // dist/ 是常规构建，需回到同级的单文件版
+          if (path.indexOf('/dist/') !== -1) location.replace('../dist-single/index.html');
+          return;
+        }
+        location.replace('./dist-single/index.html');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
